@@ -1,0 +1,45 @@
+name: IRVF portability tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run portability tests and show results
+        shell: bash
+        run: |
+          set -uo pipefail
+          status=0
+          python -m unittest -v test_demo 2>&1 | tee "$RUNNER_TEMP/tests.log" || status=$?
+          {
+            echo "### IRVF tests on $(python --version)"
+            echo '```text'
+            cat "$RUNNER_TEMP/tests.log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
