@@ -1,4 +1,5 @@
 # IRVF | Three file layouts, one interest check
+[![IRVF portability tests](https://github.com/SubhashishNC/irvf-portability/actions/workflows/irvf-tests.yml/badge.svg)](https://github.com/SubhashishNC/irvf-portability/actions/workflows/irvf-tests.yml)
 
 The Information Return Validation Framework (IRVF) example shows how three fictional filers can use the same check on a small subset of Form 1099-INT fields. The demonstration evaluates each record locally. It never looks up transactions or contacts a payment system.
 
