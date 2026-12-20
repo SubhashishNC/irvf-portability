@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IRVF synthetic interest record subset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["form", "interest_cents", "withheld_cents"],
+  "properties": {
+    "form": {"const": "1099-INT"},
+    "interest_cents": {"type": "integer", "minimum": 0},
+    "withheld_cents": {"type": "integer", "minimum": 0},
+    "group_ref": {"type": "string", "minLength": 1}
+  }
+}

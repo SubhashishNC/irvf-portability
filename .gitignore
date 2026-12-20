@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+irvf-env/
+.env
+*.log
+IRVF_Command_History.txt
+.DS_Store
+Thumbs.db
