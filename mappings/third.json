@@ -1,0 +1,7 @@
+{
+  "file": "third.csv",
+  "unit": "dollars",
+  "interest": "yieldUSD",
+  "withheld": "heldUSD",
+  "require_group": false
+}
